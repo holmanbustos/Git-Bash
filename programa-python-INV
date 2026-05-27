@@ -1,65 +1,40 @@
 # =============================================================================
-# CURSO: Fundamentos de Programación (213022)
-# FASE 5: Evaluación Final POA - Problema 3 (Auditoría de Inventario)
+# CURSO: Fundamentos de Programación
+# FASE 5: Evaluación Final POA - Problema 3
 # ESTUDIANTE: Holman Sneyder Bustos Guzman
-# PARADIGMA: Programación Estructurada y Modular
 # =============================================================================
 
-def calcular_cantidad_a_pedir(stock_actual, stock_minimo):
-    """
-    Módulo (función) que aplica la lógica de negocio para determinar
-    la cantidad exacta de unidades a solicitar para un artículo.
-    """
-    if stock_actual < stock_minimo:
-        # Si el stock actual es menor al mínimo, se pide la diferencia
-        return stock_minimo - stock_actual
+# Módulo básico para calcular la cantidad a pedir
+def calcular_pedido(actual, minimo):
+    if actual < minimo:
+        resultado = minimo - actual
+        return resultado
     else:
-        # Si el stock es suficiente, la cantidad a pedir es cero
         return 0
 
+# Matriz de datos con 5 artículos (filas) y 4 columnas
+# [Código, Nombre, Stock Actual, Stock Mínimo]
+inventario = [
+    ["ART001", "Cinta de Embalaje", 45, 100],
+    ["ART002", "Cajas de Carton", 120, 80],
+    ["ART003", "Pelicula Stretch", 12, 50],
+    ["ART004", "Etiquetas de Barra", 500, 300],
+    ["ART005", "Pallets de Madera", 8, 25]
+]
 
-def generar_informe_auditoria(inventario_matriz):
-    """
-    Módulo principal encargado de recorrer la matriz de inventario,
-    invocar el cálculo de reabastecimiento y mostrar los resultados.
-    """
-    print("=" * 60)
-    print("        INFORME DE AUDITORÍA Y ORDEN DE REABASTECIMIENTO")
-    print("=" * 60)
-    print(f"{'ARTÍCULO':<25} | {'CANTIDAD A PEDIR':<15}")
-    print("-" * 60)
+print("--- INFORME DE REABASTECIMIENTO ---")
+
+# Ciclo básico para recorrer las filas de la matriz
+for i in range(len(inventario)):
+    # Extracción de datos usando índices directos de la lista
+    nombre_articulo = inventario[i][1]
+    stock_actual = inventario[i][2]
+    stock_minimo = inventario[i][3]
     
-    # Recorrido de la matriz (arreglos bidimensionales)
-    for fila in inventario_matriz:
-        codigo = fila[0]
-        nombre = fila[1]
-        stock_actual = fila[2]
-        stock_minimo = fila[3]
-        
-        # Llamado a la función modular para calcular el pedido
-        cantidad_pedir = calcular_cantidad_a_pedir(stock_actual, stock_minimo)
-        
-        # Formateo de salida para el usuario final
-        print(f"{nombre:<25} | {cantidad_pedir:<15}")
-        
-    print("=" * 60)
-
-
-def main():
-    # Inicialización de la matriz de datos con 5 artículos (Requisito mínimo)
-    # Formato de las filas: [Código Artículo, Nombre, Stock Actual, Stock Mínimo Requerido]
-    matriz_inventario = [
-        ["ART001", "Cinta de Embalaje 2'", 45, 100],
-        ["ART002", "Cajas de Cartón Regular", 120, 80],
-        ["ART003", "Película Stretch Film", 12, 50],
-        ["ART004", "Etiquetas de Código de Barras", 500, 300],
-        ["ART005", "Pallets de Madera", 8, 25]
-    ]
+    # Llamado a la función
+    unidades_a_pedir = calcular_pedido(stock_actual, stock_minimo)
     
-    # Ejecución del módulo del informe
-    generar_informe_auditoria(matriz_inventario)
+    # Impresión simple en pantalla
+    print("Articulo:", nombre_articulo, " -> Cantidad a pedir:", unidades_a_pedir)
 
-
-# Punto de entrada estándar del script
-if __name__ == "__main__":
-    main()
+print("-----------------------------------")
